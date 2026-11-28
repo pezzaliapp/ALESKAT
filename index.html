@@ -1,122 +1,180 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <title>ALESKAT – Deep Sea Survival</title>
+  <meta name="description" content="Guida un lombrico bioluminescente negli abissi: nutriti, cresci e sfuggi ai predatori. Gioco gratuito, offline e installabile.">
   <meta name="theme-color" content="#020b18">
+  <meta name="color-scheme" content="dark">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Aleskat">
-  <meta name="description" content="Aleskat – Deep Sea Worm Survival Game">
+
+  <!-- Social / anteprima link -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ALESKAT – Deep Sea Survival">
+  <meta property="og:description" content="Scendi negli abissi, nutriti, cresci e non farti divorare.">
+  <meta property="og:image" content="https://pezzaliapp.github.io/ALESKAT/og-image.jpg">
+  <meta property="og:url" content="https://pezzaliapp.github.io/ALESKAT/">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="icon-192.png">
-  <title>ALESKAT</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/orbitron-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<!-- #app centra tutto sullo schermo -->
 <div id="app">
-  <!-- #gameWrapper ha esattamente la dimensione del canvas, dimensionato via JS -->
   <div id="gameWrapper">
-    <canvas id="gameCanvas"></canvas>
+    <canvas id="gameCanvas" aria-label="Area di gioco"></canvas>
 
-    <!-- SPLASH -->
-    <div id="splash">
-      <div class="splash-bg"></div>
+    <!-- ═══ SPLASH ═══ -->
+    <section id="splash" class="screen">
       <div class="splash-content">
         <div class="logo-wrap">
           <div class="logo-glow"></div>
           <h1 class="logo-text">ALESKAT</h1>
           <p class="logo-sub">DEEP SEA SURVIVAL</p>
         </div>
-        <div class="menu-btns">
-          <button class="btn-play" id="btnPlay">TUFFARSI</button>
-          <div class="high-score-display">
-            <span class="hs-label">RECORD</span>
-            <span class="hs-val" id="splashHS">0</span>
+
+        <button class="btn-primary" id="btnPlay">
+          <span>TUFFATI</span>
+        </button>
+
+        <div class="records">
+          <div class="record"><span class="rec-label">RECORD</span><strong id="splashHS">0</strong></div>
+          <div class="record"><span class="rec-label">PROFONDITÀ MAX</span><strong id="splashDepth">0m</strong></div>
+          <div class="record"><span class="rec-label">IMMERSIONI</span><strong id="splashGames">0</strong></div>
+        </div>
+
+        <div class="menu-row">
+          <button class="btn-ghost" id="btnHowTo">COME SI GIOCA</button>
+          <button class="btn-icon" id="btnSoundSplash" aria-label="Audio on/off" title="Audio (M)"></button>
+          <button class="btn-icon" id="btnVibe" aria-label="Vibrazione on/off" title="Vibrazione"></button>
+        </div>
+
+        <p class="splash-footer">Nutriti · Cresci · Sopravvivi</p>
+      </div>
+    </section>
+
+    <!-- ═══ COME SI GIOCA ═══ -->
+    <section id="howto" class="screen modal hidden" role="dialog" aria-labelledby="howtoTitle">
+      <div class="panel">
+        <h2 id="howtoTitle" class="panel-title">COME SI GIOCA</h2>
+        <div class="howto-grid">
+          <div class="howto-card">
+            <div class="hc-ico">🕹️</div>
+            <h3>Muoviti</h3>
+            <p><b>Touch:</b> trascina ovunque — spingi a fondo per lo scatto.<br>
+               <b>Mouse:</b> il lombrico segue il puntatore, tieni premuto per lo scatto.<br>
+               <b>Tastiera:</b> WASD / frecce, SPAZIO scatto, P pausa, M audio.</p>
+          </div>
+          <div class="howto-card">
+            <div class="hc-ico">🦐</div>
+            <h3>Nutriti e cresci</h3>
+            <p>Krill, meduse, uova e plancton ricaricano l'<b>energia</b> e ti allungano. Mangia in fretta per far salire la <b>combo</b>.</p>
+          </div>
+          <div class="howto-card">
+            <div class="hc-ico"><span class="ring ring-ok"></span><span class="ring ring-ko"></span></div>
+            <h3>Preda o predatore?</h3>
+            <p>Un anello <b class="t-ok">verde</b> indica che puoi divorare la creatura; <b class="t-ko">rosso</b> che devi fuggire. Il pesce palla gonfio è sempre pericoloso.</p>
+          </div>
+          <div class="howto-card">
+            <div class="hc-ico">✨</div>
+            <h3>Potenziamenti</h3>
+            <p><b class="t-shield">Bolla</b> ti protegge · <b class="t-magnet">Calamita</b> attira il cibo · <b class="t-frenzy">Frenesia</b> ti fa divorare tutto (tranne lo squalo).</p>
+          </div>
+          <div class="howto-card">
+            <div class="hc-ico">🦈</div>
+            <h3>Lo squalo</h3>
+            <p>Dal livello 2 arriva lo squalo: le frecce rosse ai bordi ti dicono da dove. Scappa finché non si stanca.</p>
+          </div>
+          <div class="howto-card">
+            <div class="hc-ico">🐟</div>
+            <h3>Lumi</h3>
+            <p>Un pesce guida dorato a volte ti viene incontro: avvicinati per ricevere energia extra.</p>
           </div>
         </div>
-        <div class="splash-tips">
-          <span>❤️ 3 vite</span>
-          <span>🦈 Squalo dal Lv.2</span>
-          <span>🐠 Nemo ti aiuta al volo</span>
-          <span>🪱 Attento ai lombrichi grossi</span>
-          <span>⌨️ WASD / frecce su laptop • SPAZIO = boost</span>
-        </div>
-        <div class="splash-footer">Nutriti • Cresci • Sopravvivi</div>
+        <button class="btn-primary btn-small" id="btnHowToClose"><span>HO CAPITO</span></button>
       </div>
-    </div>
+    </section>
 
-    <!-- HUD -->
+    <!-- ═══ HUD ═══ -->
     <div id="hud" class="hidden">
-      <div class="hud-top">
+      <div class="hud-bar">
         <div class="hud-item">
-          <span class="hud-label">PUNTO</span>
-          <span id="scoreVal">0</span>
+          <span class="hud-label">PUNTI</span>
+          <span id="scoreVal" class="hud-val">0</span>
         </div>
         <div class="hud-item hud-center">
           <span id="levelVal" class="hud-level">LV 1</span>
-          <span id="livesVal" class="hud-lives">❤️❤️❤️</span>
+          <span id="livesVal" class="hud-lives"></span>
         </div>
         <div class="hud-item hud-right">
-          <span class="hud-label">PROFONDITÀ</span>
-          <span id="depthVal">0m</span>
+          <span class="hud-label" id="zoneVal">EPIPELAGICA</span>
+          <span id="depthVal" class="hud-val">0m</span>
         </div>
       </div>
-      <div class="hud-energy-bar">
+      <div class="hud-energy" aria-label="Energia">
         <div class="energy-fill" id="energyFill"></div>
-        <span class="energy-label">ENERGIA</span>
       </div>
-    </div>
-
-    <!-- GAME OVER -->
-    <div id="gameOver" class="hidden">
-      <div class="go-overlay"></div>
-      <div class="go-content">
-        <div class="go-skull">💀</div>
-        <h2 class="go-title">DIVORATO</h2>
-        <div class="go-stats">
-          <div class="go-stat"><span>Livello</span><strong id="goLevel">1</strong></div>
-          <div class="go-stat"><span>Punteggio</span><strong id="goScore">0</strong></div>
-          <div class="go-stat"><span>Lunghezza</span><strong id="goLength">0</strong></div>
-          <div class="go-stat"><span>Profondità</span><strong id="goDepth">0m</strong></div>
-          <div class="go-stat go-stat-full"><span>Record</span><strong id="goHS">0</strong></div>
+      <div class="hud-row">
+        <div id="powerups" class="powerups"></div>
+        <div class="hud-btns">
+          <button class="btn-icon small" id="btnSound" aria-label="Audio on/off"></button>
+          <button class="btn-icon small" id="btnPause" aria-label="Pausa">
+            <svg viewBox="0 0 24 24" width="16" height="16"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+          </button>
         </div>
-        <button class="btn-play btn-restart" id="btnRestart">RITUFFARSI</button>
-        <button class="btn-menu" id="btnMenu">MENU</button>
       </div>
     </div>
 
-    <!-- JOYSTICK -->
+    <!-- ═══ JOYSTICK / INPUT ═══ -->
     <div id="joystickZone" class="hidden">
-      <div id="joystickBase">
-        <div id="joystickKnob"></div>
-      </div>
+      <div id="joystickBase"><div id="joystickKnob"></div></div>
     </div>
-  </div><!-- /gameWrapper -->
-</div><!-- /app -->
 
+    <!-- ═══ PAUSA ═══ -->
+    <section id="pause" class="screen modal hidden" role="dialog">
+      <div class="panel panel-narrow">
+        <h2 class="panel-title">PAUSA</h2>
+        <button class="btn-primary" id="btnResume"><span>RIPRENDI</span></button>
+        <button class="btn-ghost" id="btnQuit">TORNA AL MENU</button>
+      </div>
+    </section>
+
+    <!-- ═══ GAME OVER ═══ -->
+    <section id="gameOver" class="screen modal hidden" role="dialog">
+      <div class="panel panel-narrow go-panel">
+        <div id="goBadge" class="go-badge hidden">NUOVO RECORD!</div>
+        <h2 class="go-title">DIVORATO</h2>
+        <p id="goReason" class="go-reason"></p>
+        <div class="go-stats">
+          <div class="go-stat go-stat-main"><span>PUNTEGGIO</span><strong id="goScore">0</strong></div>
+          <div class="go-stat"><span>LIVELLO</span><strong id="goLevel">1</strong></div>
+          <div class="go-stat"><span>LUNGHEZZA</span><strong id="goLength">0</strong></div>
+          <div class="go-stat"><span>PROFONDITÀ</span><strong id="goDepth">0m</strong></div>
+          <div class="go-stat"><span>PREDE</span><strong id="goKills">0</strong></div>
+          <div class="go-stat"><span>COMBO MAX</span><strong id="goCombo">0</strong></div>
+          <div class="go-stat"><span>RECORD</span><strong id="goHS">0</strong></div>
+        </div>
+        <button class="btn-primary" id="btnRestart"><span>RITUFFATI</span></button>
+        <div class="menu-row">
+          <button class="btn-ghost" id="btnShare">CONDIVIDI</button>
+          <button class="btn-ghost" id="btnMenu">MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+  </div>
+</div>
+
+<noscript><p style="color:#fff;text-align:center;padding:2em">ALESKAT richiede JavaScript.</p></noscript>
 <script src="app.js"></script>
-<script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', async () => {
-      try {
-        const reg = await navigator.serviceWorker.register('sw.js');
-        if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
-        reg.addEventListener('updatefound', () => {
-          const nw = reg.installing;
-          if (!nw) return;
-          nw.addEventListener('statechange', () => {
-            if (nw.state === 'installed' && navigator.serviceWorker.controller) {
-              nw.postMessage({ type: 'SKIP_WAITING' });
-            }
-          });
-        });
-      } catch (err) {
-        console.error('SW registration failed', err);
-      }
-    });
-  }
-</script>
 </body>
 </html>

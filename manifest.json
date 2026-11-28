@@ -1,25 +1,70 @@
 {
-  "name": "Aleskat – Deep Sea Survival",
+  "id": "./",
+  "name": "ALESKAT – Deep Sea Survival",
   "short_name": "ALESKAT",
-  "description": "Sopravvivi negli abissi: nuota, nutriti, cresci. Non farti divorare.",
+  "description": "Guida un lombrico bioluminescente negli abissi: nutriti, cresci e sfuggi ai predatori.",
+  "lang": "it",
   "start_url": "./",
-  "display": "standalone",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
   "orientation": "any",
-  "background_color": "#000d1a",
+  "background_color": "#000a14",
   "theme_color": "#020b18",
   "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
     {
       "src": "icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ],
-  "categories": ["games", "entertainment"]
+  "categories": [
+    "games",
+    "entertainment"
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/mobile-gioco.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "In immersione con lo squalo alle calcagna"
+    },
+    {
+      "src": "screenshots/mobile-abissi.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Le creature bioluminescenti degli abissi"
+    },
+    {
+      "src": "screenshots/desktop-gioco.webp",
+      "sizes": "1280x800",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "ALESKAT su desktop"
+    }
+  ]
 }
