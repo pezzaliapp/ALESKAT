@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="70%">
+      <stop offset="0" stop-color="#0b5f86"/>
+      <stop offset=".55" stop-color="#03243f"/>
+      <stop offset="1" stop-color="#010a16"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#00f5ff" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#00f5ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="body" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#9b5de5"/>
+      <stop offset=".5" stop-color="#00c8d4"/>
+      <stop offset="1" stop-color="#7ffcff"/>
+    </linearGradient>
+    <radialGradient id="head" cx="40%" cy="35%" r="65%">
+      <stop offset="0" stop-color="#e9ffff"/>
+      <stop offset=".45" stop-color="#3ff8ff"/>
+      <stop offset="1" stop-color="#008a99"/>
+    </radialGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <g opacity=".5">
+    <circle cx="96" cy="120" r="3" fill="#bdf6ff"/><circle cx="420" cy="380" r="2.5" fill="#bdf6ff"/>
+    <circle cx="380" cy="96" r="2" fill="#bdf6ff"/><circle cx="130" cy="420" r="3.5" fill="#bdf6ff"/>
+    <circle cx="452" cy="210" r="2" fill="#bdf6ff"/><circle cx="60" cy="300" r="2" fill="#bdf6ff"/>
+  </g>
+  <path d="M120 398 C 150 300, 250 360, 260 270 S 330 170, 372 148" fill="none" stroke="#00f5ff" stroke-width="70" stroke-linecap="round" opacity=".35" filter="url(#blur)"/>
+  <path d="M120 398 C 150 300, 250 360, 260 270 S 330 170, 372 148" fill="none" stroke="url(#body)" stroke-width="48" stroke-linecap="round"/>
+  <path d="M120 398 C 150 300, 250 360, 260 270 S 330 170, 372 148" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="12" stroke-linecap="round" transform="translate(-6 -8)"/>
+  <g fill="#eaffff">
+    <circle cx="157" cy="335" r="7"/><circle cx="222" cy="330" r="7"/><circle cx="258" cy="276" r="7"/><circle cx="300" cy="200" r="7"/>
+  </g>
+  <circle cx="380" cy="142" r="62" fill="url(#halo)"/>
+  <circle cx="380" cy="142" r="40" fill="url(#head)"/>
+  <circle cx="370" cy="122" r="12" fill="#fff"/><circle cx="396" cy="148" r="12" fill="#fff"/>
+  <circle cx="374" cy="119" r="6.5" fill="#00182a"/><circle cx="400" cy="145" r="6.5" fill="#00182a"/>
+</svg>
